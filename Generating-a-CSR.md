@@ -5,7 +5,7 @@ We will fill the CSR with our organization's info and send it to ZATCA's API.
 ZATCA will then give us back credentials with which we'll make another API request which will give us our certificate.
 
 # 1- Get an OTP from Fatoora Portal
-1. Login to Fatoora Portal
+1. Login to [Fatoora Portal](https://fatoora.zatca.gov.sa/)
 2. Click Renew Existing Cryptographic Stamp Identifier (CSID)
 3. Enter how many OTPs you want to generate
 4. Save the OTPs somewhere, we need one of them below
