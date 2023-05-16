@@ -1,5 +1,7 @@
 # Overview
-Before we can start using ZATCA's API, we need to create a certificate. To make a certificate we need to generate a CSR (Certificate Signing Request). We will fill the CSR with our organization's info and send it to ZATCA's API.
+Before we can start using ZATCA's API, we need to create a certificate. To make a certificate we need to generate a CSR (Certificate Signing Request).
+
+We will fill the CSR with our organization's info and send it to ZATCA's API.
 ZATCA will then give us back credentials with which we'll make another API request which will give us our certificate.
 
 # 1- Get an OTP from Fatoora Portal
