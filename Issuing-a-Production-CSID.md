@@ -26,3 +26,16 @@ Response will look like so:
   "secret"=>"REDACTED"
 }
 ```
+
+The certificate is contained within `binarySecurityToken`. It's Base64-encoded, and once you decoded you get a cert without the header blocks. 
+
+Let's extract it and bring back the PEM headers.
+
+```rb
+certificate = response["binarySecurityToken"]
+decoded_certificate = Base64.strict_decode(certificate)
+pem_certificate = "-----BEGIN CERTIFICATE-----\n#{decoded_certificate}\n-----END CERTIFICATE-----"
+
+# Let's write that to a file
+File.write("zatca-issued-certificate.pem", pem_certificate)
+```
