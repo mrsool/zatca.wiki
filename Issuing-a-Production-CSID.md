@@ -33,7 +33,7 @@ Let's extract it and bring back the PEM headers.
 
 ```rb
 certificate = response["binarySecurityToken"]
-decoded_certificate = Base64.strict_decode(certificate)
+decoded_certificate = Base64.strict_decode64(certificate)
 pem_certificate = "-----BEGIN CERTIFICATE-----\n#{decoded_certificate}\n-----END CERTIFICATE-----"
 
 # Let's write that to a file
