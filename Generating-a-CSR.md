@@ -54,7 +54,7 @@ client = ZATCA::Client.new(username: "", password: "")
 
 # Get this OTP from Fatoora portal
 otp = "111111" 
-response = client.issue_csid(csr: csr_base64, otp: "otp")
+response = client.issue_csid(csr: csr_base64, otp: otp)
 
 # Response should look like this
 {
