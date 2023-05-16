@@ -12,5 +12,17 @@ compliance_request_id = response["requestID"]
 client = ZATCA::Client.new(username: username, password: password)
 
 # Send the request to ZATCA
-client.issue_production_csid(compliance_request_id: compliance_request_id)
+response = client.issue_production_csid(compliance_request_id: compliance_request_id)
+```
+
+Response will look like so:
+```rb
+# =>
+{
+  "requestID"=>1111,
+  "tokenType"=>"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-x509-token-profile-1.0#X509v3",
+  "dispositionMessage"=>"ISSUED",
+  "binarySecurityToken"=>"REDACTED",
+  "secret"=>"REDACTED"
+}
 ```
