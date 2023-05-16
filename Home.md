@@ -1,5 +1,7 @@
 Welcome to the zatca wiki!
 
+These docs are a work in progress and are based on an unmerged [pull request](../pull/15) (pending to verify some things from ZATCA's side)
+
 # Getting Started
 
 1. [Generate a CSR](./Generating-a-CSR) (this gives you credentials from ZATCA)
