@@ -67,4 +67,4 @@ response = client.issue_csid(csr: csr_base64, otp: otp)
 ```
 
 You need to securely store `binarySecurityToken` and `secret`. In future requests you will use `binarySecurityToken` as the username and `secret` as the password.
-You will also need the `requestID` in the next request.
+You will also need the `requestID` in [the next request](./Issuing-a-Production-CSID).
