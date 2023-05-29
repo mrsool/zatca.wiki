@@ -20,7 +20,7 @@ NOTE: These instructions are for the production environment, if you would like t
 vat_id = "310000000000000"
 
 # Four digits, each digit acting as a bool. The order is as follows: Standard Invoice, Simplified, future use, future use
-invoice_type = "1100""
+invoice_type = "1100"
 
 options = {
   common_name: "The common name to be used in the certificate",
