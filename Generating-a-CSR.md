@@ -12,6 +12,7 @@ ZATCA will then give us back credentials with which we'll make another API reque
 
 ![CleanShot 2023-05-16 at 14 20 02@2x](https://github.com/mrsool/zatca/assets/3428118/fde8dfee-911c-4ddf-bf97-d04185e2fa4b)
 
+NOTE: These instructions are for the production environment, if you would like to use the simulation environment, please click "Fatoora Simulation Portal-Try it out" after logging in to Fatoora Portal and follow the steps from step 2.
 
 # 2- Generate a CSR
 
