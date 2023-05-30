@@ -1,6 +1,6 @@
 Assuming you've already [constructed an invoice](./Constructing-a-Simplified-Invoice) and have an instance of either `invoice` or `ZATCA::Tags`, you can render the QR Code like so:
 
-```
+```rb
 ZATCA.render_qr_code(tags: tags)
 
 # or 
