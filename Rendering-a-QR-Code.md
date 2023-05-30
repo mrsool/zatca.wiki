@@ -1,6 +1,7 @@
 Assuming you've already [constructed an invoice](./Constructing-a-Simplified-Invoice) and have an instance of either `invoice` or `ZATCA::Tags`, you can render the QR Code like so:
 
 ```rb
+# Either tags as ZATCA::Tags or a Hash works fine
 ZATCA.render_qr_code(tags: tags)
 
 # or 
@@ -13,6 +14,7 @@ ZATCA.render_qr_code(base64: invoice.qr_code)
 If you'd like to customize the size of the QR Code you can manually use the generator like so:
 
 ```rb
+# Tags must be ZATCA::Tags in this case
 generator = ZATCA::QRCodeGenerator.new(tags: tags)
 
 # or
