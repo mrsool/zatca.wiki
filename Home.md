@@ -12,3 +12,7 @@ These docs are a work in progress and are based on an unmerged [pull request](..
 6. TODO: Report the Invoice to ZATCA
 7. TODO: Clear the Invoice
 8. [Render the QR Code](./Rendering-a-QR-Code)(to show it in your app/website)
+
+# Other Actions
+
+1. TODO: Renew the Certificate
