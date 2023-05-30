@@ -16,3 +16,10 @@ These docs are a work in progress and are based on an unmerged [pull request](..
 # Other Actions
 
 1. TODO: Renew the Certificate
+
+# Invoice Codes
+Invoices have quite a few codes, some that behave like masks.
+
+1. [Invoice type codes](Invoice-Type-Codes)
+2. TODO: Invoice Type Code Masks (Name Attribute)
+3. TODO: Payment Means
