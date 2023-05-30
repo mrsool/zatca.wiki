@@ -11,8 +11,8 @@ client = ZATCA::Client.new(username: username, password: password, environment: 
 # 2. Send the invoice to ZATCA
 # Assuming you have already constructed a ZATCA::UBL::Invoice
 response = client.compliance_check(
-  invoice: invoice.base64,
-  invoice_hash: invoice.genreate_hash,
+  invoice: invoice.to_base64,
+  invoice_hash: invoice.generate_hash[:base64],
   uuid: invoice.uuid
 )
 ```
