@@ -10,3 +10,4 @@ These docs are a work in progress and are based on an unmerged [pull request](..
 4. [Check the Compliance of an Invoice](./Checking-the-Compliance-of-an-Invoice)
 5. TODO: Report the Invoice to ZATCA
 6. TODO: Clear the Invoice
+7. [Render the QR Code](./Rendering-a-QR-Code)(to show it in your app/website)
