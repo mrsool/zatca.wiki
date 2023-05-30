@@ -14,6 +14,7 @@ If you'd like to customize the size of the QR Code you can manually use the gene
 
 ```rb
 generator = ZATCA::QRCodeGenerator.new(tags: tags)
+
 # or
 generator = ZATCA::QRCodeGenerator.new(base64: invoice.qr_code)
 
