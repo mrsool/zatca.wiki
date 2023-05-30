@@ -296,7 +296,7 @@ When submitting to APIs (e.g. [compliance](./Checking-the-Compliance-of-an-Invoi
 
 ```rb
 # Later on when you need to submit it, you can access its properties like so:
-# invoice.uuid
-# invoice.to_base64 - This is what maps to `invoice` in ZATCA's APIs
-# invoice.generate_hash[:base64] - This is what maps to `invoiceHash` in ZATCA's APIs
+invoice.uuid
+invoice.to_base64 # This is what maps to `invoice` in ZATCA's APIs
+invoice.generate_hash[:base64] # This is what maps to `invoiceHash` in ZATCA's APIs
 ```
