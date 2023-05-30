@@ -1,3 +1,5 @@
+# Constructing and Signing the Invoice
+
 ```rb
 #===============================================================================
 # 1. Setup the Invoice Values
@@ -286,7 +288,13 @@ invoice.qr_code = tags.to_base64
 #===============================================================================
 # Done! You now have an invoice constructed and signed
 #===============================================================================
+```
 
+# Submitting to APIs
+
+When submitting to APIs (e.g. [compliance](./Checking-the-Compliance-of-an-Invoice))
+
+```rb
 # Later on when you need to submit it, you can access its properties like so:
 # invoice.uuid
 # invoice.to_base64 - This is what maps to `invoice` in ZATCA's APIs
