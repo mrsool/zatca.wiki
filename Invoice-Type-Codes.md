@@ -12,6 +12,6 @@ INVOICE_TYPE_CODES = {
 ZATCA::UBL::Invoice::INVOICE_TYPE_CODES[:invoice]
 ```
 
-# Invoice Type Code Masks
+# Invoice Type Code Masks (name attribute)
 
 # Payment Means
