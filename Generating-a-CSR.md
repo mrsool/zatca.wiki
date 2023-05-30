@@ -16,6 +16,8 @@ NOTE: These instructions are for the production environment, if you would like t
 
 # 2- Generate a CSR
 
+Note: Please see instructions on how to [generate a private key](./Generating-a-Private-Key)
+
 ```rb
 vat_id = "310000000000000"
 
