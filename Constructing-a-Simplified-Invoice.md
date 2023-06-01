@@ -328,3 +328,7 @@ invoice.uuid
 invoice.to_base64 # This is what maps to `invoice` in ZATCA's APIs
 invoice.generate_hash[:base64] # This is what maps to `invoiceHash` in ZATCA's APIs
 ```
+
+# Rendering the QR Code
+
+See [this page](./Rendering-a-QR-Code)
