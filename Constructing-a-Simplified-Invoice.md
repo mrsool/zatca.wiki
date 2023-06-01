@@ -210,6 +210,57 @@ invoice = ZATCA::UBL::Invoice.new(
 # 4. Sign the Invoice
 #===============================================================================
 
+# Must not be encoded in Base64 and must have header blocks
+private_key_path = "path/to_your/private.key"
+
+# Must be in pem format with header blocks
+certificate_path = "path/to_your/certificate.pem"
+
+# You can omit this if you don't need to customize it,
+# the default value is the same as you see here.
+signing_time = Time.now.utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+# Sign the invoice (this adds a couple of new elements to the invoice)
+invoice.sign(
+  private_key_path: private_key_path,
+  certificate_path: certificate_path
+)
+
+# See below if you need more control over the signing process
+
+
+#===============================================================================
+# 5. Create the QR Code
+#===============================================================================
+
+invoice_hash = invoice.generate_hash
+
+# Create the tags
+tags = ZATCA::Tags.new({
+  seller_name: "Acme Widgets LTD",
+  vat_registration_number: vat_registration_number,
+  timestamp: "2022-08-17T17:41:08Z",
+  vat_total: "30.15",
+  invoice_total: "231.15",
+  xml_invoice_hash: invoice_hash[:base64],
+  ecdsa_signature: signature,
+  ecdsa_public_key: parsed_certificate.public_key_bytes,
+  ecdsa_stamp_signature: parsed_certificate.signature
+})
+
+# Turn the tags to TLV and then encode that TLV to base64
+invoice.qr_code = tags.to_base64
+
+#===============================================================================
+# Done! You now have an invoice constructed and signed
+#===============================================================================
+```
+
+## Custom Signing
+Use this approach if you need more control over signing the invoice or
+reading keys and certificates
+
+```rb
 # Returns a hash with the invoice's SHA-256 hash and the Base64 version of it
 # in the format {hash: "SHA-256 hash", base64: "Base64 version of the hash"}
 invoice_hash = invoice.generate_hash
@@ -264,30 +315,6 @@ signature_element = ZATCA::UBL::Signing::Signature.new(
 )
 
 invoice.signature = signature_element
-
-#===============================================================================
-# 5. Create the QR Code
-#===============================================================================
-
-# Create the tags
-tags = ZATCA::Tags.new({
-  seller_name: "Acme Widgets LTD",
-  vat_registration_number: vat_registration_number,
-  timestamp: "2022-08-17T17:41:08Z",
-  vat_total: "30.15",
-  invoice_total: "231.15",
-  xml_invoice_hash: invoice_hash[:base64],
-  ecdsa_signature: signature,
-  ecdsa_public_key: parsed_certificate.public_key_bytes,
-  ecdsa_stamp_signature: parsed_certificate.signature
-})
-
-# Turn the tags to TLV and then encode that TLV to base64
-invoice.qr_code = tags.to_base64
-
-#===============================================================================
-# Done! You now have an invoice constructed and signed
-#===============================================================================
 ```
 
 # Submitting to APIs
