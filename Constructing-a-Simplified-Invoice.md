@@ -223,7 +223,8 @@ signing_time = Time.now.utc.strftime("%Y-%m-%dT%H:%M:%SZ")
 # Sign the invoice (this adds a couple of new elements to the invoice)
 invoice.sign(
   private_key_path: private_key_path,
-  certificate_path: certificate_path
+  certificate_path: certificate_path,
+  signing_time: signing_time
 )
 
 # See below if you need more control over the signing process
