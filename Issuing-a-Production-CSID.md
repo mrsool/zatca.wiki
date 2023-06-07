@@ -1,7 +1,9 @@
+# Overview
 Assuming you have completed [the previous step](./Generating-a-CSR), you can now generate a production CSID.
 
 Remember to use the `binarySecurityToken` and `secret` from the last response as your username and password respectively.
 
+# Example
 ```rb
 # Extract values from the previous request
 username = response["binarySecurityToken"]
@@ -43,3 +45,7 @@ File.write("zatca-issued-certificate.pem", pem_certificate)
 So the `binarySecurityToken` is actually two things. 
 1. In its untouched form (without decoding or anything), it is the username we will use for future API requests (alongside the secret as the password). 
 2. When Base-64 decoded and having certificate header blocks around it, it is the PEM certificate we will use alongside our private key to sign invoices with
+
+
+# ZATCA Documentation
+> This Production CSID is a simulation of ZATCA rootCA moreover it is used to sign einvoice documents and authenticate einvoicing api calls. Specifically, it is sent via the authentication header for those api calls.This Production CSID is a simulation of ZATCA rootCA moreover it is used to sign einvoice documents and authenticate einvoicing api calls. Specifically, it is sent via the authentication header for those api calls.
