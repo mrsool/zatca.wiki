@@ -81,3 +81,8 @@ response = client.issue_csid(csr: csr_base64, otp: otp)
 
 You need to securely store `binarySecurityToken` and `secret`. In future requests you will use `binarySecurityToken` as the username and `secret` as the password.
 You will also need the `requestID` in [the next request](./Issuing-a-Production-CSID).
+
+## ZATCA Documentation
+> This is a compliance CSID (CCSID) that is issued by the einvoicing system as it is a prerequisite to complete the compliance steps. The CCSID is sent in the authentication certificate header in the compliance api calls.
+>
+> The CSR specification required to perform the Compliance API call is covered in section 4.3 of the Developer Portal user manual.
