@@ -39,3 +39,7 @@ pem_certificate = "-----BEGIN CERTIFICATE-----\n#{decoded_certificate}\n-----END
 # Let's write that to a file
 File.write("zatca-issued-certificate.pem", pem_certificate)
 ```
+
+So the `binarySecurityToken` is actually two things. 
+1. In its untouched form (without decoding or anything), it is the username we will use for future API requests (alongside the secret). 
+2. When Base-64 decoded and having certificate header blocks around it, it is the PEM certificate we will use alongside our private key to sign invoices with
