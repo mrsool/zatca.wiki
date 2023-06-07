@@ -23,6 +23,8 @@ response = client.report_invoice(
   # This can be true or false, I'm not sure what it means but I think it means whether it's signed or not
   cleared: true 
 )
+
+# TODO: Show response example
 ```
 
 # ZATCA Documentation
