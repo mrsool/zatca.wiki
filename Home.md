@@ -9,8 +9,8 @@ These docs are a work in progress and are based on an unmerged [pull request](..
 3. [Generate a Certificate](./Issuing-a-Production-CSID) (You need the certificate in all invoices and API requests)
 4. [Construct an Invoice](./Constructing-a-Simplified-Invoice)
 5. [Check the Compliance of an Invoice](./Checking-the-Compliance-of-an-Invoice)
-6. [Report the Invoice to ZATCA](./Reporting-an-Invoice)
-7. [Clear the Invoice](./Clearing-an-Invoice) (the documentation implies this step is optional if you reported a cleared invoice above)
+6. [Report Simplified Invoice to ZATCA](./Reporting-an-Invoice)
+7. [Clear Standard Invoice](./Clearing-an-Invoice) (This is signing from ZATCA's side and reporting, only for Standard invoices)
 8. [Render the QR Code](./Rendering-a-QR-Code)(to show it in your app/website)
 
 # Other Actions
