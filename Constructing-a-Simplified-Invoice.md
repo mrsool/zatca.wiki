@@ -1,5 +1,8 @@
 # Constructing and Signing the Invoice
 
+For simplified invoices(B2C), you need to sign and create the QR-code yourself.
+For standard invoices (B2B), you use ZATCA's clearance API which signs and adds the QR Code for you.
+
 ```rb
 #===============================================================================
 # 1. Setup the Invoice Values
@@ -207,7 +210,7 @@ invoice = ZATCA::UBL::Invoice.new(
 )
 
 #===============================================================================
-# 4. Sign the Invoice
+# 4. Sign the Invoice (ONLY FOR SIMPLIFIED INVOICES)
 #===============================================================================
 
 # Must not be encoded in Base64 and must have header blocks
@@ -232,7 +235,7 @@ invoice.sign(
 
 
 #===============================================================================
-# 5. Create the QR Code
+# 5. Create the QR Code (ONLY FOR SIMPLIFIED INVOICES)
 #===============================================================================
 
 invoice_hash = invoice.generate_hash
@@ -261,7 +264,7 @@ invoice.qr_code = tags.to_base64
 #===============================================================================
 ```
 
-## Custom Signing
+## Custom Signing (only for simplified invoices)
 Use this approach if you need more control over signing the invoice or
 reading keys and certificates
 
