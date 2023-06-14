@@ -13,9 +13,19 @@ note = "ABC"
 note_language_id = "ar"
 issue_date = "2022-08-17"
 issue_time = "17:41:08"
-invoice_type_mask = "0200000" # TODO: Make a helper for htis
-payment_means_code = "10" # TODO: Make a helper for this
-invoice_type_code_value = ZATCA::UBL::Invoice::INVOICE_TYPE_CODES[:invoice] # "388"
+
+invoice_subtype = ZATCA::UBL::InvoiceSubtypeBuilder.build(
+  simplified: true,
+  third_party: false,
+  nominal: false,
+  exports: false,
+  summary: false,
+  self_billed: false
+) # => "0200000"
+
+payment_means_code = ZATCA::UBL::Invoice::PAYMENT_MEANS[:bank_card] # => "48"
+invoice_type_code_value = ZATCA::UBL::Invoice::INVOICE_TYPE_CODES[:invoice] # => "388"
+
 invoice_counter_value = "10"
 previous_invoice_hash = "NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ=="
 currency_code = "SAR"
