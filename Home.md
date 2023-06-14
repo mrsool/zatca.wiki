@@ -21,5 +21,5 @@ These docs are a work in progress and are based on an unmerged [pull request](..
 Invoices have quite a few codes, some that behave like masks.
 
 1. [Invoice type codes](./Invoice-Type-Codes#invoice-type-code-values)
-2. TODO: Invoice Type Code Masks (Name Attribute)
-3. TODO: Payment Means
+2. [Invoice Subtypes (Name Attribute)](./Invoice-Type-Codes#invoice-subtypes-name-attribute)
+3. [Payment Means](./Invoice-Type-Codes#payment-means)
