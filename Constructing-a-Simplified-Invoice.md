@@ -24,7 +24,7 @@ invoice_subtype = ZATCA::UBL::InvoiceSubtypeBuilder.build(
 ) # => "0200000"
 
 payment_means_code = ZATCA::UBL::Invoice::PAYMENT_MEANS[:bank_card] # => "48"
-invoice_type_code_value = ZATCA::UBL::Invoice::INVOICE_TYPE_CODES[:invoice] # => "388"
+invoice_type = ZATCA::UBL::Invoice::TYPES[:invoice] # => "388"
 
 invoice_counter_value = "10"
 previous_invoice_hash = "NWZlY2ViNjZmZmM4NmYzOGQ5NTI3ODZjNmQ2OTZjNzljMmRiYzIzOWRkNGU5MWI0NjcyOWQ3M2EyN2ZiNTdlOQ=="
@@ -202,8 +202,8 @@ invoice = ZATCA::UBL::Invoice.new(
   uuid: invoice_uuid,
   issue_date: issue_date,
   issue_time: issue_time,
-  invoice_type_mask: invoice_type_mask,
-  invoice_type_code_value: invoice_type_code_value,
+  subtype: invoice_subtype,
+  type: invoice_type,
   invoice_counter_value: invoice_counter_value,
   previous_invoice_hash: previous_invoice_hash,
   accounting_supplier_party: accounting_supplier_party,
