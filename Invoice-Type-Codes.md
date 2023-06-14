@@ -31,7 +31,7 @@ ZATCA::UBL::Invoice::INVOICE_TYPE_CODES[:invoice]
 ## Example Usage
 
 ```rb
-InvoiceSubtypeBuilder.build(
+ZATCA::UBL::InvoiceSubtypeBuilder.build(
   simplified: true,
   third_party: false,
   nominal: true,
