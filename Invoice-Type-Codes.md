@@ -44,6 +44,8 @@ InvoiceSubtypeBuilder.build(
 
 
 # Payment Means
+
+```rb
 # lib/zatca/ubl/invoice.rb
 PAYMENT_MEANS = {
   cash: "10",
