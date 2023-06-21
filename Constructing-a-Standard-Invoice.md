@@ -1,4 +1,4 @@
-# Constructing and Signing the Invoice
+# Constructing the Invoice
 
 For simplified invoices(B2C), you need to sign and create the QR-code yourself.
 For standard invoices (B2B), you use ZATCA's clearance API which signs and adds the QR Code for you.
