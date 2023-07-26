@@ -234,10 +234,12 @@ certificate_path = "path/to_your/certificate.pem"
 signing_time = Time.now.utc.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 # Sign the invoice (this adds a couple of new elements to the invoice)
+
 invoice.sign(
   private_key_path: private_key_path,
   certificate_path: certificate_path,
-  signing_time: signing_time
+  signing_time: signing_time,
+  decode_private_key_from_base64: false # Optional
 )
 
 # See the section under this code block if you need more
@@ -257,12 +259,12 @@ tags = ZATCA::Tags.new({
   timestamp: "2022-08-17T17:41:08Z",
   vat_total: "30.15",
   invoice_total: "231.15",
-  xml_invoice_hash: invoice_hash[:base64],
+  xml_invoice_hash: invoice_hash[:hex_to_base64],
 
   # These 3 properties on the invoice assume you have signed it before.
   # They are nil unless signed.
-  ecdsa_signature: invoice.signed_hash,
-  ecdsa_public_key: invoice.certificate_public_key_bytes,
+  ecdsa_signature: invoice.signed_hash_bytes,
+  ecdsa_public_key: invoice.public_key_bytes,
   ecdsa_stamp_signature: invoice.certificate_signature
 })
 
@@ -275,77 +277,4 @@ invoice.qr_code = tags.to_base64
 ```
 
 ## Custom Signing (only for simplified invoices)
-Use this approach if you need more control over signing the invoice or
-reading keys and certificates
-
-```rb
-# Returns a hash with the invoice's SHA-256 hash and the Base64 version of it
-# in the format {hash: "SHA-256 hash", base64: "Base64 version of the hash"}
-invoice_hash = invoice.generate_hash
-
-# Parse the private key
-# ZATCA samples have the private key encoded in Base64, you can pass
-# decode_from_base64: true if your key is in a similar format to theirs.
-# Otherwise if your key is in a PEM format (with header blocks), you can omit
-# the option or set it to false.
-private_key_path = "path/to_your/private.key"
-private_key = ZATCA::Signing::Encrypting.parse_private_key(
-  key_path: private_key_path,
-  decode_from_base64: false
-)
-
-# Sign the invoice hash using the private key
-signature = ZATCA::Signing::Encrypting.encrypt_with_ecdsa(
-  content: invoice_hash[:hash],
-  private_key: private_key
-)
-
-# signing_time = Time.now.utc.strftime("%Y-%m-%dT%H:%M:%SZ")
-signing_time = "2022-09-15T00:41:21Z"
-
-# Parse and hash the certificate
-# The certificate needs to be in a PEM format (with header blocks)
-certificate_path = "path/to_your/certificate.pem"
-parsed_certificate = ZATCA::Signing::Certificate.read_certificate(certificate_path)
-
-# Hash signed properties
-signed_properties = ZATCA::UBL::Signing::SignedProperties.new(
-  signing_time: signing_time,
-  cert_digest_value: parsed_certificate.hash,
-  cert_issuer_name: parsed_certificate.issuer_name,
-  cert_serial_number: parsed_certificate.serial_number
-)
-
-# Fix: Make sure we follow the same logic as invoice hash
-signature_properties_digest = signed_properties.generate_hash
-
-# Create the signature element using the certficiate, invoice hash, and signed
-# properties hash
-signature_element = ZATCA::UBL::Signing::Signature.new(
-  invoice_digest_value: invoice_hash[:base64],
-  signature_properties_digest: signature_properties_digest,
-  signature_value: signature,
-  certificate: parsed_certificate.cert_content_without_headers,
-  signing_time: signing_time,
-  cert_digest_value: parsed_certificate.hash,
-  cert_issuer_name: parsed_certificate.issuer_name,
-  cert_serial_number: parsed_certificate.serial_number
-)
-
-invoice.signature = signature_element
-```
-
-# Submitting to APIs
-
-When submitting to APIs (e.g. [compliance](./Checking-the-Compliance-of-an-Invoice))
-
-```rb
-# Later on when you need to submit it, you can access its properties like so:
-invoice.uuid
-invoice.to_base64 # This is what maps to `invoice` in ZATCA's APIs
-invoice.generate_hash[:base64] # This is what maps to `invoiceHash` in ZATCA's APIs
-```
-
-# Rendering the QR Code
-
-See [this page](./Rendering-a-QR-Code)
+TODO 
