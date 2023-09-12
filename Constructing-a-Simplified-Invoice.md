@@ -250,11 +250,11 @@ invoice.sign(
 # 5. Create the QR Code (ONLY FOR SIMPLIFIED INVOICES)
 #===============================================================================
 
+# Setup values used in tags
 invoice_hash = invoice.generate_hash
-
-# Create the tags
 invoice_timestamp = "#{invoice.issue_date}T#{invoice.issue_time}Z"
 
+# Create the tags
 tags = ZATCA::Tags.new({
   seller_name: "Acme Widgets LTD",
   vat_registration_number: "311111111101113",
