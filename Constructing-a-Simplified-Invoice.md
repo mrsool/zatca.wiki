@@ -253,17 +253,19 @@ invoice.sign(
 invoice_hash = invoice.generate_hash
 
 # Create the tags
+invoice_timestamp = "#{invoice.issue_date}T#{invoice.issue_time}Z"
+
 tags = ZATCA::Tags.new({
   seller_name: "Acme Widgets LTD",
   vat_registration_number: "311111111101113",
-  timestamp: "2022-08-17T17:41:08Z",
+  timestamp: invoice_timestamp,
   vat_total: "30.15",
   invoice_total: "231.15",
-  xml_invoice_hash: invoice_hash[:hex_to_base64],
+  xml_invoice_hash: invoice.generate_hash[:base64],
 
   # These 3 properties on the invoice assume you have signed it before.
   # They are nil unless signed.
-  ecdsa_signature: invoice.signed_hash_bytes,
+  ecdsa_signature: invoice.signed_hash,
   ecdsa_public_key: invoice.public_key_bytes,
   ecdsa_stamp_signature: invoice.certificate_signature
 })
