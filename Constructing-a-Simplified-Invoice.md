@@ -231,7 +231,7 @@ certificate_path = "path/to_your/certificate.pem"
 
 # You can omit this if you don't need to customize it,
 # the default value is the same as you see here.
-signing_time = Time.now.utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+signing_time = Time.now.utc.strftime("#{invoice.issue_date}T#{invoice.issue_time}")
 
 # Sign the invoice (this adds a couple of new elements to the invoice)
 
@@ -252,7 +252,7 @@ invoice.sign(
 
 # Setup values used in tags
 invoice_hash = invoice.generate_hash
-invoice_timestamp = "#{invoice.issue_date}T#{invoice.issue_time}Z"
+invoice_timestamp = "#{invoice.issue_date}T#{invoice.issue_time}"
 
 # Create the tags
 tags = ZATCA::Tags.new({
