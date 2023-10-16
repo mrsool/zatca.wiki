@@ -17,7 +17,7 @@ client = ZATCA::Client.new(username: username, password: password, environment: 
 # Assuming you have already constructed a ZATCA::UBL::Invoice
 response = client.report_invoice(
   invoice: invoice.to_base64,
-  invoice_hash: invoice.generate_hash[:base64],
+  invoice_hash: invoice.generate_hash,
   uuid: invoice.uuid,
 
   # This can be true or false, I'm not sure what it means but I think it means whether it's signed or not
