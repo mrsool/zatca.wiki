@@ -261,7 +261,7 @@ tags = ZATCA::Tags.new({
   timestamp: invoice_timestamp,
   vat_total: "30.15",
   invoice_total: "231.15",
-  xml_invoice_hash: invoice_hash[:base64],
+  xml_invoice_hash: invoice_hash,
 
   # These 3 properties on the invoice assume you have signed it before.
   # They are nil unless signed.
