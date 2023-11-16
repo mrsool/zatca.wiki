@@ -256,6 +256,7 @@ response = client.clear_invoice(
 )
 
 # This is the Base64 that we will submit via reporting and extract the QR Code out of
+# This is technically a signed XML e-invoice encoded as Base64
 signed_base64 = response["clearedInvoice"]
 
 response = client.report_invoice(
