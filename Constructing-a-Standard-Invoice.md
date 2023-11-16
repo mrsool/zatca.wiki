@@ -240,7 +240,19 @@ invoice = ZATCA::UBL::Invoice.new(
 # Clear the Invoice
 Make sure to check the [compliance](./Checking-the-Compliance-of-an-Invoice) first.
 
-TODO
+ZATCA will be doing the signing (also known as clearance) for B2B/Standard invoices.
+We can use the clearance API to do this for us.
+
+```rb
+# Construct a client with the username and password
+client = ZATCA::Client.new(username: username, password: password, environment: :simulation)
+
+# Send the request to ZATCA
+response = client.clear_invoice(uuid: invoice.uuid, invoice_hash: invoice.generate_hash, invoice: invoice.to_base64, cleared: false)
+
+# This is the Base64 that we will submit via reporting and extract the QR Code out of
+signed_base64 = response["clearedInvoice"]
+```
 
 # Extracting the QR Code
 TODO
