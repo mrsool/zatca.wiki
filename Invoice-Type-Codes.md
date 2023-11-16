@@ -12,6 +12,8 @@ INVOICE_TYPE_CODES = {
 ZATCA::UBL::Invoice::INVOICE_TYPE_CODES[:invoice]
 ```
 
+NOTE: For credit or debit notes you must also fill out `invoice.instruction_note` with an explanation on why this note was issued.
+
 # Invoice Subtypes (name attribute)
 ## Documentation
 ```rb
