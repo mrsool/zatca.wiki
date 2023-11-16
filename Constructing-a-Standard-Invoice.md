@@ -228,6 +228,10 @@ invoice = ZATCA::UBL::Invoice.new(
   note_language_id: note_language_id
 )
 
+# NOTE: For credit or debit notes you must also fill out
+# invoice.instruction_note with an explanation on why
+# this note was issued.
+
 #===============================================================================
 # Done! You now have an invoice constructed
 #===============================================================================
