@@ -248,14 +248,33 @@ We can use the clearance API to do this for us.
 client = ZATCA::Client.new(username: username, password: password, environment: :simulation)
 
 # Send the request to ZATCA
-response = client.clear_invoice(uuid: invoice.uuid, invoice_hash: invoice.generate_hash, invoice: invoice.to_base64, cleared: false)
+response = client.clear_invoice(
+  uuid: invoice.uuid,
+  invoice_hash: invoice.generate_hash,
+  invoice: invoice.to_base64,
+  cleared: false
+)
 
 # This is the Base64 that we will submit via reporting and extract the QR Code out of
 signed_base64 = response["clearedInvoice"]
+
+response = client.report_invoice(
+  uuid: invoice.uuid,
+  invoice_hash: invoice.generate_hash,
+  invoice: signed_base64,
+  cleared: true
+)
 ```
 
 # Extracting the QR Code
-TODO
+From the Base64 that ZATCA signed for us, we can simply do this:
+
+```rb
+qr_base64 = ZATCA.extract_qr_base64_from_base64_invoice(signed_base64)
+# => "ARNBY21lIFdpZGdldOKAmXMgTFREAg8zMTAwOTQwMTAzMDAwMDMDFDIwMjItMDktMDdUMTI6MjE6MjhaBAQ0LjYwBQMwLjYGLFY0ZlovZ1VCNWZVbUw4VVZFR29IMFN1R0hVN1ZSQ0FtV01tdUtmMFdzQ...
+
+# This is a Base64 QR code, we still need to render it.
+```
 
 # Rendering the QR Code
 
