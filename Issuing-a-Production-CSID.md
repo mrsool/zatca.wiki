@@ -1,5 +1,5 @@
 # Overview
-Assuming you have completed [the previous step](./Generating-a-CSR), you can now generate a production CSID.
+Assuming you have completed [the previous step](./Generating-a-CSR) and onboarding, you can now generate a production CSID.
 
 Remember to use the `binarySecurityToken`, `secret`, and `requestID` from the last response as your username and password respectively.
 
