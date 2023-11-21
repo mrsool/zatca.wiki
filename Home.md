@@ -5,8 +5,8 @@ These docs are a work in progress and are based on an unmerged [pull request](..
 # Getting Started
 
 1. [Generate a Private Key](./Generating-a-Private-Key)
-2. [Generate a CSR](./Generating-a-CSR) (this gives you credentials from ZATCA)
-3. [Generate a Certificate](./Issuing-a-Production-CSID) (You need the certificate in all invoices and API requests)
+2. [Generate a CSR and Compliance Certificate](./Generating-a-CSR) (this gives you credentials from ZATCA to run compliance checks)
+3. [Generate a Certificate](./Issuing-a-Production-CSID) (You need the certificate to report invoices)
 4. [Construct an Invoice](./Constructing-a-Simplified-Invoice)
 5. [Check the Compliance of an Invoice](./Checking-the-Compliance-of-an-Invoice)
 6. [Report Simplified Invoice to ZATCA](./Reporting-an-Invoice)
