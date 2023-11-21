@@ -89,7 +89,7 @@ You will also need the `requestID` in [the next request](./Issuing-a-Production-
 
 # 4- Going Through the Onboarding Process
 
-With this certificate you now have to go through the onboarding process where you must [check the compliance of invoices](./Checking-the-Compliance-of-an-Invoice), credit notes, and debit notes to be able to generate a production CSID.
+With this certificate you now have to go through the onboarding process where you must [check the compliance](./Checking-the-Compliance-of-an-Invoice) of invoices, credit notes, and debit notes to be able to [generate a production CSID](./Issuing-a-Production-CSID).
 
 To check what onboarding steps you have left you can use the issue production CSID endpoint, you will get responses that look like so:
 ```json
