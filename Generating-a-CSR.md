@@ -86,3 +86,17 @@ You will also need the `requestID` in [the next request](./Issuing-a-Production-
 > This is a compliance CSID (CCSID) that is issued by the einvoicing system as it is a prerequisite to complete the compliance steps. The CCSID is sent in the authentication certificate header in the compliance api calls.
 >
 > The CSR specification required to perform the Compliance API call is covered in section 4.3 of the Developer Portal user manual.
+
+# 4- Going Through the Onboarding Process
+
+With this certificate you now have to go through the onboarding process where you must check the compliance of invoices, credit notes, and debit notes to be able to generate a production CSID.
+
+To check what onboarding steps you have left you can use the issue production CSID endpoint, you will get responses that look like so:
+```json
+{
+  "code": "Missing-ComplianceSteps",
+  "message": "The compliance certificate is not done with the following compliance steps yet [standard-compliant,standard-credit-note-compliant,standard-debit-note-compliant,simplified-compliant,simplified-credit-note-compliant,simplified-debit-note-compliant]"
+}
+```
+
+NOTE: The steps you are required to complete differ based on the CSR type you chose.
