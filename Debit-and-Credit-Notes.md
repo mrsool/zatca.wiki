@@ -1,6 +1,6 @@
 For debit and credit notes, the structure is largely the same and still uses the Invoice class. You need 3 extra things:
 
-- Ensure the invoice type subcode is set according to this page.
+- Ensure the invoice type subcode is set according to [this page](./Invoice-Type-Codes#invoice-type-code-values).
 - Add an instruction_note
 - Add a billing reference (reference to the original invoice the note is being issued for)
 
