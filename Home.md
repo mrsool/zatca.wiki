@@ -1,6 +1,6 @@
 Welcome to the zatca wiki!
 
-These docs are a work in progress and are based on an unmerged [pull request](../pull/15) (pending to verify some things from ZATCA's side)
+These docs are mostly complete, they cover the most basic cases of invoices. The goal of this SDK is to help you build e-invoices but you need to understand the underlying XML elements and how to tweak them according to your business needs.
 
 # Getting Started
 
