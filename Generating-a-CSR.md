@@ -51,7 +51,8 @@ options = {
 # :sandbox (Via Developer Portal)
 # :simulation (Via Fatoora Portal - Simulation)
 # For the sandbox set production_mode to false, otherwise set it to true. It is true by default.
-generator = ZATCA::Signing::CSR.new(csr_options: options, mode: :production)
+private_key_path = "path/to/your/key.pem"
+generator = ZATCA::Signing::CSR.new(csr_options: options, mode: :production, private_key_path: private_key_path)
 
 # This is the CSR as PEM
 csr = generator.generate
