@@ -63,8 +63,9 @@ csr_base64 = Base64.strict_encode64(csr)
 
 # 3- Send the CSR to ZATCA to get Credentials from them
 ```rb
-# Construct an unauthenticated API client, this is the only endpoint that is unauthenticated
-client = ZATCA::Client.new(username: "", password: "")
+# Construct an unauthenticated API client, this is the only endpoint that is unauthenticated.
+# Make sure the client environment matches the CSR environment
+client = ZATCA::Client.new(username: "", password: "", environment: :simulation)
 
 # Get this OTP from Fatoora portal
 otp = "111111" 
