@@ -30,7 +30,7 @@ invoice_subtype = ZATCA::UBL::InvoiceSubtypeBuilder.build(
   exports: false,
   summary: false,
   self_billed: false
-) # => "0200000"
+) # => "0100000"
 
 payment_means_code = ZATCA::UBL::Invoice::PAYMENT_MEANS[:bank_card] # => "48"
 invoice_type = ZATCA::UBL::Invoice::TYPES[:invoice] # => "388"
